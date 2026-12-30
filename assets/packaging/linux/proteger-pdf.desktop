@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Proteger Pdf
+Comment=Proteger documentos PDF con contraseña y permisos (impresión, copia y modificación)
+Exec=ProtegerPdf.Desktop
+Icon=proteger-pdf
+Terminal=false
+Categories=Office;Utility;
+MimeType=application/pdf;
+StartupNotify=true

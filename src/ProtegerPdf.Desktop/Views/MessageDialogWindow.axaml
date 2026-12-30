@@ -1,0 +1,56 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ProtegerPdf.Desktop.Views.MessageDialogWindow"
+        Icon="/Assets/app-icon.ico"
+        Width="390"
+        SizeToContent="Height"
+        MinHeight="150"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#F6F7F8">
+  <Grid Margin="18" RowDefinitions="Auto,18,Auto">
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,14,*" VerticalAlignment="Center">
+      <Image Grid.Column="0"
+             Source="/Assets/app-icon.png"
+             Width="40"
+             Height="40"
+             VerticalAlignment="Top"
+             RenderOptions.BitmapInterpolationMode="HighQuality" />
+      <TextBlock x:Name="MessageTextBlock"
+                 Grid.Column="2"
+                 FontSize="13.5"
+                 Foreground="#222222"
+                 TextWrapping="Wrap"
+                 VerticalAlignment="Center" />
+    </Grid>
+
+    <StackPanel Grid.Row="2"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Spacing="10">
+      <Button x:Name="YesButton"
+              Content="Sí"
+              Width="86"
+              Height="32"
+              Classes="btn-protect"
+              IsDefault="True"
+              Click="OnYesClick" />
+      <Button x:Name="NoButton"
+              Content="No"
+              Width="86"
+              Height="32"
+              Classes="btn-cancel"
+              IsCancel="True"
+              Click="OnNoClick" />
+      <Button x:Name="OkButton"
+              Content="Aceptar"
+              Width="96"
+              Height="32"
+              Classes="btn-cancel"
+              IsDefault="True"
+              IsCancel="True"
+              Click="OnOkClick" />
+    </StackPanel>
+  </Grid>
+</Window>

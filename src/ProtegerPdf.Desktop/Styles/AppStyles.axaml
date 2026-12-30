@@ -1,0 +1,116 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Zona de carga / arrastrar y soltar -->
+  <Style Selector="Border.drop-zone">
+    <Setter Property="Background" Value="#FAFAD2" />
+    <Setter Property="BorderBrush" Value="#C8B96A" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Padding" Value="12,10" />
+  </Style>
+  <Style Selector="Border.drop-zone:pointerover">
+    <Setter Property="Background" Value="#F5F2B8" />
+    <Setter Property="BorderBrush" Value="#9E8F3E" />
+  </Style>
+  <Style Selector="Border.drop-zone.drag-over">
+    <Setter Property="Background" Value="#FFF6A6" />
+    <Setter Property="BorderBrush" Value="#1E7B9C" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Border.drop-zone.loaded">
+    <Setter Property="Background" Value="#EFF8E8" />
+    <Setter Property="BorderBrush" Value="#6CA35B" />
+  </Style>
+
+  <!-- Panel agrupado de opciones de modificación -->
+  <Style Selector="Border.options-group">
+    <Setter Property="Background" Value="#EBEBEB" />
+    <Setter Property="BorderBrush" Value="#D2D2D2" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="12,10" />
+  </Style>
+
+  <!-- Botón principal: Proteger Documento (DarkSeaGreen) -->
+  <Style Selector="Button.btn-protect">
+    <Setter Property="Background" Value="#8FBC8F" />
+    <Setter Property="Foreground" Value="#142814" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="13.5" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.btn-protect:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#7BAE7B" />
+    <Setter Property="Foreground" Value="#0F1F0F" />
+  </Style>
+  <Style Selector="Button.btn-protect:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#6A9C6A" />
+  </Style>
+  <Style Selector="Button.btn-protect:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="#DCE5DC" />
+    <Setter Property="Foreground" Value="#7A867A" />
+  </Style>
+
+  <!-- Botón secundario: Cancelar (CadetBlue) -->
+  <Style Selector="Button.btn-cancel">
+    <Setter Property="Background" Value="#5F9EA0" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.btn-cancel:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#4E8B8D" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.btn-cancel:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#427779" />
+  </Style>
+  <Style Selector="Button.btn-cancel:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="#C8DADA" />
+    <Setter Property="Foreground" Value="#728687" />
+  </Style>
+
+  <!-- Botón de salida: Salir (PaleVioletRed) -->
+  <Style Selector="Button.btn-exit">
+    <Setter Property="Background" Value="#DB7093" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.btn-exit:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#C95A7E" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.btn-exit:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#B44B6E" />
+  </Style>
+
+  <!-- Etiquetas -->
+  <Style Selector="TextBlock.field-label">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="#222222" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.field-label:disabled">
+    <Setter Property="Foreground" Value="#888888" />
+  </Style>
+
+  <!-- ToggleSwitch compacto -->
+  <Style Selector="ToggleSwitch.compact">
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+</Styles>
