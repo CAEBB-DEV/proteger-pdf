@@ -1,0 +1,233 @@
+name: Release & Installers
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión del instalador (sin prefijo v, ej. 1.0.0)'
+        required: true
+        default: '1.0.0'
+        type: string
+      create_release:
+        description: 'Publicar GitHub Release con los instaladores'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    name: Prepare & Test
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      should_release: ${{ steps.meta.outputs.should_release }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Compute release metadata
+        id: meta
+        shell: bash
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            VERSION="${TAG#v}"
+            SHOULD_RELEASE="true"
+          else
+            RAW_VERSION="${{ inputs.version }}"
+            VERSION="${RAW_VERSION#v}"
+            TAG="v${VERSION}"
+            SHOULD_RELEASE="${{ inputs.create_release }}"
+          fi
+          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+          echo "should_release=${SHOULD_RELEASE}" >> "${GITHUB_OUTPUT}"
+          echo "Versión: ${VERSION} | Tag: ${TAG} | Release: ${SHOULD_RELEASE}"
+
+      - name: Restore, build and test
+        run: |
+          dotnet restore ProtegerPdf.slnx
+          dotnet build ProtegerPdf.slnx -c Release --no-restore
+          dotnet test ProtegerPdf.slnx -c Release --no-build --verbosity normal
+
+  package-windows:
+    name: Package Windows (x64)
+    needs: prepare
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish self-contained win-x64
+        run: >
+          dotnet publish src/ProtegerPdf.Desktop/ProtegerPdf.Desktop.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:Version=${{ needs.prepare.outputs.version }}
+          -o publish/win-x64
+
+      - name: Ensure Inno Setup 6 is installed
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          if (-not (Test-Path $iscc)) {
+            throw "No se encontró ISCC.exe después de la instalación."
+          }
+
+      - name: Build Windows installer (.exe) and portable archive (.zip)
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.prepare.outputs.version }}"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          & $iscc "/DAppVersion=$ver" "/DPublishDir=$PWD\publish\win-x64" "/DOutputDir=$PWD\dist" "assets\packaging\windows\ProtegerPdf.iss"
+          if ($LASTEXITCODE -ne 0) {
+            throw "ISCC.exe falló con código $LASTEXITCODE"
+          }
+          Compress-Archive -Path "publish\win-x64\*" -DestinationPath "dist\ProtegerPdf-$ver-win-x64-portable.zip" -Force
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: installers-windows
+          path: dist/*
+          if-no-files-found: error
+
+  package-macos:
+    name: Package macOS (arm64 & x64)
+    needs: prepare
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [ osx-arm64, osx-x64 ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish self-contained ${{ matrix.rid }}
+        run: >
+          dotnet publish src/ProtegerPdf.Desktop/ProtegerPdf.Desktop.csproj
+          -c Release
+          -r ${{ matrix.rid }}
+          --self-contained true
+          -p:Version=${{ needs.prepare.outputs.version }}
+          -o publish/${{ matrix.rid }}
+
+      - name: Build macOS .app and .dmg
+        run: |
+          chmod +x scripts/package-macos.sh
+          ./scripts/package-macos.sh \
+            "${{ needs.prepare.outputs.version }}" \
+            "${{ matrix.rid }}" \
+            "publish/${{ matrix.rid }}" \
+            "dist"
+
+      - name: Upload macOS artifact (${{ matrix.rid }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: installers-macos-${{ matrix.rid }}
+          path: dist/*.dmg
+          if-no-files-found: error
+
+  package-linux:
+    name: Package Linux (x64)
+    needs: prepare
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish self-contained linux-x64
+        run: >
+          dotnet publish src/ProtegerPdf.Desktop/ProtegerPdf.Desktop.csproj
+          -c Release
+          -r linux-x64
+          --self-contained true
+          -p:Version=${{ needs.prepare.outputs.version }}
+          -o publish/linux-x64
+
+      - name: Build Linux .deb and .AppImage
+        run: |
+          chmod +x scripts/package-linux.sh
+          ./scripts/package-linux.sh \
+            "${{ needs.prepare.outputs.version }}" \
+            "publish/linux-x64" \
+            "dist"
+
+      - name: Upload Linux artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: installers-linux
+          path: dist/*
+          if-no-files-found: error
+
+  publish-release:
+    name: Consolidate & Publish Release
+    needs: [ prepare, package-windows, package-macos, package-linux ]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download all installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Generate SHA256 checksums
+        shell: bash
+        run: |
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload consolidated release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: proteger-pdf-${{ needs.prepare.outputs.version }}-all-installers
+          path: release-assets/*
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: needs.prepare.outputs.should_release == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: Proteger Pdf ${{ needs.prepare.outputs.tag }}
+          generate_release_notes: true
+          files: release-assets/*

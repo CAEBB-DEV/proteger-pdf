@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using ProtegerPdf.Desktop.ViewModels;
 
@@ -11,6 +12,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
+        TitleBar.PointerPressed += OnTitleBarPointerPressed;
         DropZoneBorder.PointerPressed += OnDropZonePointerPressed;
         DropZoneBorder.AddHandler(DragDrop.DragOverEvent, OnDropZoneDragOver);
         DropZoneBorder.AddHandler(DragDrop.DragLeaveEvent, OnDropZoneDragLeave);
@@ -18,6 +20,24 @@ public partial class MainWindow : Window
     }
 
     private MainWindowViewModel? ViewModel => DataContext as MainWindowViewModel;
+
+    private void OnTitleBarPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        {
+            BeginMoveDrag(e);
+        }
+    }
+
+    private void OnMinimizeClick(object? sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState.Minimized;
+    }
+
+    private void OnCloseClick(object? sender, RoutedEventArgs e)
+    {
+        Close();
+    }
 
     private void OnDropZonePointerPressed(object? sender, PointerPressedEventArgs e)
     {

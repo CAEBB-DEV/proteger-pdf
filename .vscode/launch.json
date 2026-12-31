@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "ProtegerPdf.Desktop (Debug)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/ProtegerPdf.Desktop/bin/Debug/net10.0/ProtegerPdf.Desktop.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/ProtegerPdf.Desktop",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    },
+    {
+      "name": "ProtegerPdf.Desktop (Release)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-release",
+      "program": "${workspaceFolder}/src/ProtegerPdf.Desktop/bin/Release/net10.0/ProtegerPdf.Desktop.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/ProtegerPdf.Desktop",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    },
+    {
+      "name": ".NET Attach",
+      "type": "coreclr",
+      "request": "attach"
+    }
+  ]
+}

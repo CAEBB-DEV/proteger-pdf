@@ -2,55 +2,99 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="ProtegerPdf.Desktop.Views.MessageDialogWindow"
         Icon="/Assets/app-icon.ico"
-        Width="390"
+        Width="400"
         SizeToContent="Height"
-        MinHeight="150"
+        MinHeight="160"
         CanResize="False"
         ShowInTaskbar="False"
+        WindowDecorations="BorderOnly"
         WindowStartupLocation="CenterOwner"
-        Background="#F6F7F8">
-  <Grid Margin="18" RowDefinitions="Auto,18,Auto">
-    <Grid Grid.Row="0" ColumnDefinitions="Auto,14,*" VerticalAlignment="Center">
-      <Image Grid.Column="0"
-             Source="/Assets/app-icon.png"
-             Width="40"
-             Height="40"
-             VerticalAlignment="Top"
-             RenderOptions.BitmapInterpolationMode="HighQuality" />
-      <TextBlock x:Name="MessageTextBlock"
-                 Grid.Column="2"
-                 FontSize="13.5"
-                 Foreground="#222222"
-                 TextWrapping="Wrap"
-                 VerticalAlignment="Center" />
-    </Grid>
+        Background="{DynamicResource AppBackgroundBrush}">
+  <Border BorderBrush="{DynamicResource AppBorderBrush}"
+          BorderThickness="1"
+          Background="{DynamicResource AppBackgroundBrush}">
+    <Grid RowDefinitions="34,Auto">
+      <!-- Barra de título personalizada -->
+      <Border x:Name="TitleBar"
+              Grid.Row="0"
+              Background="{DynamicResource TitleBarBackgroundBrush}"
+              BorderBrush="{DynamicResource TitleBarBorderBrush}"
+              BorderThickness="0,0,0,1">
+        <Grid>
+          <Image Source="/Assets/app-icon.png"
+                 Width="16"
+                 Height="16"
+                 Margin="10,0,0,0"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Center"
+                 RenderOptions.BitmapInterpolationMode="HighQuality" />
+          <TextBlock x:Name="DialogTitleTextBlock"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     FontSize="12.5"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource TitleBarForegroundBrush}"
+                     IsHitTestVisible="False" />
+          <Button Classes="titlebar-btn titlebar-close"
+                  Width="30"
+                  Height="24"
+                  Margin="0,0,5,0"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Center"
+                  Click="OnCloseClick"
+                  ToolTip.Tip="Cerrar">
+            <PathIcon Width="10"
+                      Height="10"
+                      Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12Z" />
+          </Button>
+        </Grid>
+      </Border>
 
-    <StackPanel Grid.Row="2"
-                Orientation="Horizontal"
-                HorizontalAlignment="Right"
-                Spacing="10">
-      <Button x:Name="YesButton"
-              Content="Sí"
-              Width="86"
-              Height="32"
-              Classes="btn-protect"
-              IsDefault="True"
-              Click="OnYesClick" />
-      <Button x:Name="NoButton"
-              Content="No"
-              Width="86"
-              Height="32"
-              Classes="btn-cancel"
-              IsCancel="True"
-              Click="OnNoClick" />
-      <Button x:Name="OkButton"
-              Content="Aceptar"
-              Width="96"
-              Height="32"
-              Classes="btn-cancel"
-              IsDefault="True"
-              IsCancel="True"
-              Click="OnOkClick" />
-    </StackPanel>
-  </Grid>
+      <!-- Cuerpo del diálogo -->
+      <Grid Grid.Row="1" Margin="18" RowDefinitions="Auto,18,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,14,*" VerticalAlignment="Center">
+          <Image Grid.Column="0"
+                 Source="/Assets/app-icon.png"
+                 Width="40"
+                 Height="40"
+                 VerticalAlignment="Top"
+                 RenderOptions.BitmapInterpolationMode="HighQuality" />
+          <TextBlock x:Name="MessageTextBlock"
+                     Grid.Column="2"
+                     FontSize="13.5"
+                     Foreground="{DynamicResource FieldLabelForegroundBrush}"
+                     TextWrapping="Wrap"
+                     VerticalAlignment="Center" />
+        </Grid>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Spacing="10">
+          <Button x:Name="YesButton"
+                  Content="Sí"
+                  Width="86"
+                  Height="32"
+                  Classes="btn-protect"
+                  IsDefault="True"
+                  Click="OnYesClick" />
+          <Button x:Name="NoButton"
+                  Content="No"
+                  Width="86"
+                  Height="32"
+                  Classes="btn-cancel"
+                  IsCancel="True"
+                  Click="OnNoClick" />
+          <Button x:Name="OkButton"
+                  Content="Aceptar"
+                  Width="96"
+                  Height="32"
+                  Classes="btn-cancel"
+                  IsDefault="True"
+                  IsCancel="True"
+                  Click="OnOkClick" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Border>
 </Window>

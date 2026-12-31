@@ -1,41 +1,72 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Botones de la barra de título personalizada -->
+  <Style Selector="Button.titlebar-btn">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TitleBarForegroundBrush}" />
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.titlebar-btn:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TitleBarButtonHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TitleBarForegroundBrush}" />
+  </Style>
+  <Style Selector="Button.titlebar-btn:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TitleBarButtonHoverBrush}" />
+    <Setter Property="Opacity" Value="0.8" />
+  </Style>
+  <Style Selector="Button.titlebar-close:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TitleBarCloseHoverBrush}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.titlebar-close:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource TitleBarCloseHoverBrush}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+
   <!-- Zona de carga / arrastrar y soltar -->
   <Style Selector="Border.drop-zone">
-    <Setter Property="Background" Value="#FAFAD2" />
-    <Setter Property="BorderBrush" Value="#C8B96A" />
+    <Setter Property="Background" Value="{DynamicResource DropZoneBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DropZoneBorderBrush}" />
     <Setter Property="BorderThickness" Value="1.5" />
     <Setter Property="CornerRadius" Value="8" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Padding" Value="12,10" />
   </Style>
   <Style Selector="Border.drop-zone:pointerover">
-    <Setter Property="Background" Value="#F5F2B8" />
-    <Setter Property="BorderBrush" Value="#9E8F3E" />
+    <Setter Property="Background" Value="{DynamicResource DropZoneHoverBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DropZoneHoverBorderBrush}" />
   </Style>
   <Style Selector="Border.drop-zone.drag-over">
-    <Setter Property="Background" Value="#FFF6A6" />
-    <Setter Property="BorderBrush" Value="#1E7B9C" />
+    <Setter Property="Background" Value="{DynamicResource DropZoneDragOverBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DropZoneDragOverBorderBrush}" />
     <Setter Property="BorderThickness" Value="2" />
   </Style>
   <Style Selector="Border.drop-zone.loaded">
-    <Setter Property="Background" Value="#EFF8E8" />
-    <Setter Property="BorderBrush" Value="#6CA35B" />
+    <Setter Property="Background" Value="{DynamicResource DropZoneLoadedBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DropZoneLoadedBorderBrush}" />
   </Style>
 
   <!-- Panel agrupado de opciones de modificación -->
   <Style Selector="Border.options-group">
-    <Setter Property="Background" Value="#EBEBEB" />
-    <Setter Property="BorderBrush" Value="#D2D2D2" />
+    <Setter Property="Background" Value="{DynamicResource OptionsGroupBackgroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource OptionsGroupBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="8" />
     <Setter Property="Padding" Value="12,10" />
   </Style>
 
-  <!-- Botón principal: Proteger Documento (DarkSeaGreen) -->
+  <!-- Botón principal: Proteger Documento -->
   <Style Selector="Button.btn-protect">
-    <Setter Property="Background" Value="#8FBC8F" />
-    <Setter Property="Foreground" Value="#142814" />
+    <Setter Property="Background" Value="{DynamicResource ProtectBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ProtectFgBrush}" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="FontSize" Value="13.5" />
     <Setter Property="CornerRadius" Value="6" />
@@ -44,21 +75,22 @@
     <Setter Property="Cursor" Value="Hand" />
   </Style>
   <Style Selector="Button.btn-protect:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="#7BAE7B" />
-    <Setter Property="Foreground" Value="#0F1F0F" />
+    <Setter Property="Background" Value="{DynamicResource ProtectHoverBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ProtectFgBrush}" />
   </Style>
   <Style Selector="Button.btn-protect:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="#6A9C6A" />
+    <Setter Property="Background" Value="{DynamicResource ProtectPressedBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ProtectFgBrush}" />
   </Style>
   <Style Selector="Button.btn-protect:disabled /template/ ContentPresenter">
-    <Setter Property="Background" Value="#DCE5DC" />
-    <Setter Property="Foreground" Value="#7A867A" />
+    <Setter Property="Background" Value="{DynamicResource ProtectDisabledBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ProtectDisabledFgBrush}" />
   </Style>
 
-  <!-- Botón secundario: Cancelar (CadetBlue) -->
+  <!-- Botón secundario: Cancelar -->
   <Style Selector="Button.btn-cancel">
-    <Setter Property="Background" Value="#5F9EA0" />
-    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="Background" Value="{DynamicResource CancelBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource CancelFgBrush}" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="CornerRadius" Value="6" />
@@ -67,21 +99,22 @@
     <Setter Property="Cursor" Value="Hand" />
   </Style>
   <Style Selector="Button.btn-cancel:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="#4E8B8D" />
-    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="Background" Value="{DynamicResource CancelHoverBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource CancelFgBrush}" />
   </Style>
   <Style Selector="Button.btn-cancel:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="#427779" />
+    <Setter Property="Background" Value="{DynamicResource CancelPressedBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource CancelFgBrush}" />
   </Style>
   <Style Selector="Button.btn-cancel:disabled /template/ ContentPresenter">
-    <Setter Property="Background" Value="#C8DADA" />
-    <Setter Property="Foreground" Value="#728687" />
+    <Setter Property="Background" Value="{DynamicResource CancelDisabledBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource CancelDisabledFgBrush}" />
   </Style>
 
-  <!-- Botón de salida: Salir (PaleVioletRed) -->
+  <!-- Botón de salida: Salir -->
   <Style Selector="Button.btn-exit">
-    <Setter Property="Background" Value="#DB7093" />
-    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="Background" Value="{DynamicResource ExitBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ExitFgBrush}" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="FontSize" Value="13" />
     <Setter Property="CornerRadius" Value="6" />
@@ -90,21 +123,22 @@
     <Setter Property="Cursor" Value="Hand" />
   </Style>
   <Style Selector="Button.btn-exit:pointerover /template/ ContentPresenter">
-    <Setter Property="Background" Value="#C95A7E" />
-    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="Background" Value="{DynamicResource ExitHoverBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ExitFgBrush}" />
   </Style>
   <Style Selector="Button.btn-exit:pressed /template/ ContentPresenter">
-    <Setter Property="Background" Value="#B44B6E" />
+    <Setter Property="Background" Value="{DynamicResource ExitPressedBgBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource ExitFgBrush}" />
   </Style>
 
   <!-- Etiquetas -->
   <Style Selector="TextBlock.field-label">
     <Setter Property="FontSize" Value="13" />
-    <Setter Property="Foreground" Value="#222222" />
+    <Setter Property="Foreground" Value="{DynamicResource FieldLabelForegroundBrush}" />
     <Setter Property="VerticalAlignment" Value="Center" />
   </Style>
   <Style Selector="TextBlock.field-label:disabled">
-    <Setter Property="Foreground" Value="#888888" />
+    <Setter Property="Foreground" Value="{DynamicResource FieldLabelDisabledForegroundBrush}" />
   </Style>
 
   <!-- ToggleSwitch compacto -->

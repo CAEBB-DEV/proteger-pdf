@@ -5,142 +5,218 @@
         x:DataType="vm:MainWindowViewModel"
         Title="Proteger Pdf"
         Icon="/Assets/app-icon.ico"
-        Width="410"
-        Height="420"
+        Width="470"
+        SizeToContent="Height"
         CanResize="False"
+        WindowDecorations="BorderOnly"
         WindowStartupLocation="CenterScreen"
-        Background="#F6F7F8">
-  <Grid Margin="16" RowDefinitions="86,Auto,Auto,Auto,*,Auto,Auto" RowSpacing="12">
-    <!-- Zona de arrastrar o seleccionar documento -->
-    <Border x:Name="DropZoneBorder"
-            Grid.Row="0"
-            Classes="drop-zone"
-            Classes.drag-over="{Binding IsDragOver}"
-            Classes.loaded="{Binding HasLoadedDocument}"
-            DragDrop.AllowDrop="True"
-            ToolTip.Tip="Haga clic o arrastre un archivo PDF aquí">
-      <StackPanel VerticalAlignment="Center"
-                  HorizontalAlignment="Center"
-                  Spacing="6">
-        <Image Source="/Assets/app-icon.png"
-               Width="32"
-               Height="32"
-               HorizontalAlignment="Center"
-               RenderOptions.BitmapInterpolationMode="HighQuality" />
-        <TextBlock Text="{Binding DropZoneText}"
-                   FontSize="13.5"
-                   FontWeight="Medium"
-                   Foreground="#2B2B2B"
-                   TextAlignment="Center"
-                   TextWrapping="Wrap"
-                   MaxWidth="345" />
-      </StackPanel>
-    </Border>
+        Background="{DynamicResource AppBackgroundBrush}">
+  <Border BorderBrush="{DynamicResource AppBorderBrush}"
+          BorderThickness="1"
+          Background="{DynamicResource AppBackgroundBrush}">
+    <Grid RowDefinitions="38,Auto">
+      <!-- Barra de título personalizada -->
+      <Border x:Name="TitleBar"
+              Grid.Row="0"
+              Background="{DynamicResource TitleBarBackgroundBrush}"
+              BorderBrush="{DynamicResource TitleBarBorderBrush}"
+              BorderThickness="0,0,0,1">
+        <Grid>
+          <!-- Izquierda: ícono de la aplicación -->
+          <Image Source="/Assets/app-icon.png"
+                 Width="20"
+                 Height="20"
+                 Margin="12,0,0,0"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Center"
+                 RenderOptions.BitmapInterpolationMode="HighQuality" />
 
-    <!-- Bloquear apertura -->
-    <Grid Grid.Row="1" ColumnDefinitions="Auto,12,*" VerticalAlignment="Center">
-      <ToggleSwitch Grid.Column="0"
-                    Classes="compact"
-                    IsChecked="{Binding LockOpening}"
-                    IsEnabled="{Binding HasLoadedDocument}"
-                    OffContent="NO"
-                    OnContent="SI" />
-      <TextBlock Grid.Column="2"
-                 Classes="field-label"
-                 Text="Bloquear apertura del Documento"
-                 IsEnabled="{Binding HasLoadedDocument}" />
-    </Grid>
+          <!-- Centro: título -->
+          <TextBlock Text="Proteger Pdf"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     FontSize="13.5"
+                     FontWeight="SemiBold"
+                     Foreground="{DynamicResource TitleBarForegroundBrush}"
+                     IsHitTestVisible="False" />
 
-    <!-- Contraseña -->
-    <Grid Grid.Row="2" ColumnDefinitions="Auto,10,*" VerticalAlignment="Center">
-      <TextBlock Grid.Column="0"
-                 Classes="field-label"
-                 Text="Contraseña:"
-                 IsEnabled="{Binding LockOpening}" />
-      <TextBox Grid.Column="2"
-               Text="{Binding Password}"
-               IsEnabled="{Binding LockOpening}"
-               PasswordChar="•"
-               PlaceholderText="Ingrese contraseña"
-               FontSize="13" />
-    </Grid>
+          <!-- Derecha: tema claro/oscuro, minimizar y cerrar -->
+          <StackPanel Orientation="Horizontal"
+                      HorizontalAlignment="Right"
+                      VerticalAlignment="Center"
+                      Spacing="2"
+                      Margin="0,0,6,0">
+            <Button Classes="titlebar-btn"
+                    Command="{Binding ToggleThemeCommand}"
+                    ToolTip.Tip="{Binding ThemeToggleTooltip}">
+              <Panel>
+                <!-- Luna (visible en modo claro) -->
+                <PathIcon Width="14"
+                          Height="14"
+                          IsVisible="{Binding !IsDarkTheme}"
+                          Data="M12,3A9,9 0 1,0 21,12A7,7 0 0,1 12,3Z" />
+                <!-- Sol (visible en modo oscuro) -->
+                <PathIcon Width="15"
+                          Height="15"
+                          IsVisible="{Binding IsDarkTheme}"
+                          Data="M12,7A5,5 0 1,0 12,17A5,5 0 1,0 12,7M12,1L13.5,4H10.5L12,1M12,23L10.5,20H13.5L12,23M4.22,4.22L6.34,5.64L4.93,7.05L4.22,4.22M19.78,19.78L17.66,18.36L19.07,16.95L19.78,19.78M1,12L4,10.5V13.5L1,12M23,12L20,13.5V10.5L23,12M4.22,19.78L4.93,16.95L6.34,18.36L4.22,19.78M19.78,4.22L19.07,7.05L17.66,5.64L19.78,4.22Z" />
+              </Panel>
+            </Button>
 
-    <!-- Bloquear modificación -->
-    <Grid Grid.Row="3" ColumnDefinitions="Auto,12,*" VerticalAlignment="Center">
-      <ToggleSwitch Grid.Column="0"
-                    Classes="compact"
-                    IsChecked="{Binding LockModification}"
-                    IsEnabled="{Binding HasLoadedDocument}"
-                    OffContent="NO"
-                    OnContent="SI" />
-      <TextBlock Grid.Column="2"
-                 Classes="field-label"
-                 Text="Bloquear modificación del Documento"
-                 IsEnabled="{Binding HasLoadedDocument}" />
-    </Grid>
+            <Button Classes="titlebar-btn"
+                    Click="OnMinimizeClick"
+                    ToolTip.Tip="Minimizar">
+              <PathIcon Width="11"
+                        Height="11"
+                        Data="M2,11H22V13H2Z" />
+            </Button>
 
-    <!-- Panel de opciones de modificación -->
-    <Border Grid.Row="4"
-            Classes="options-group"
-            IsEnabled="{Binding LockModification}"
-            VerticalAlignment="Stretch">
-      <Grid RowDefinitions="Auto,Auto" RowSpacing="12" VerticalAlignment="Center">
-        <!-- Permitir impresión + Calidad -->
-        <Grid Grid.Row="0" ColumnDefinitions="Auto,10,Auto,10,*" VerticalAlignment="Center">
+            <Button Classes="titlebar-btn titlebar-close"
+                    Click="OnCloseClick"
+                    ToolTip.Tip="Cerrar">
+              <PathIcon Width="11"
+                        Height="11"
+                        Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12Z" />
+            </Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Contenido principal -->
+      <Grid Grid.Row="1" Margin="16" RowDefinitions="86,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+        <!-- Zona de arrastrar o seleccionar documento -->
+        <Border x:Name="DropZoneBorder"
+                Grid.Row="0"
+                Classes="drop-zone"
+                Classes.drag-over="{Binding IsDragOver}"
+                Classes.loaded="{Binding HasLoadedDocument}"
+                DragDrop.AllowDrop="True"
+                ToolTip.Tip="Haga clic o arrastre un archivo PDF aquí">
+          <StackPanel VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      Spacing="6">
+            <Image Source="/Assets/app-icon.png"
+                   Width="32"
+                   Height="32"
+                   HorizontalAlignment="Center"
+                   RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <TextBlock Text="{Binding DropZoneText}"
+                       FontSize="13.5"
+                       FontWeight="Medium"
+                       Foreground="{DynamicResource DropZoneForegroundBrush}"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       MaxWidth="410" />
+          </StackPanel>
+        </Border>
+
+        <!-- Bloquear apertura -->
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,12,*" VerticalAlignment="Center">
           <ToggleSwitch Grid.Column="0"
                         Classes="compact"
-                        IsChecked="{Binding AllowPrint}"
+                        IsChecked="{Binding LockOpening}"
+                        IsEnabled="{Binding HasLoadedDocument}"
                         OffContent="NO"
                         OnContent="SI" />
           <TextBlock Grid.Column="2"
                      Classes="field-label"
-                     Text="Permitir Impresión" />
-          <ComboBox Grid.Column="4"
-                    HorizontalAlignment="Stretch"
-                    ItemsSource="{Binding PrintQualityOptions}"
-                    SelectedItem="{Binding SelectedPrintQuality}"
-                    IsEnabled="{Binding AllowPrint}"
-                    PlaceholderText="Calidad de Impresión"
-                    FontSize="12.5" />
+                     Text="Bloquear apertura del Documento"
+                     IsEnabled="{Binding HasLoadedDocument}" />
         </Grid>
 
-        <!-- Permitir copia -->
-        <Grid Grid.Row="1" ColumnDefinitions="Auto,10,*" VerticalAlignment="Center">
+        <!-- Contraseña -->
+        <Grid Grid.Row="2" ColumnDefinitions="Auto,10,*" VerticalAlignment="Center">
+          <TextBlock Grid.Column="0"
+                     Classes="field-label"
+                     Text="Contraseña:"
+                     IsEnabled="{Binding LockOpening}" />
+          <TextBox Grid.Column="2"
+                   Text="{Binding Password}"
+                   IsEnabled="{Binding LockOpening}"
+                   PasswordChar="•"
+                   PlaceholderText="Ingrese contraseña"
+                   FontSize="13" />
+        </Grid>
+
+        <!-- Bloquear modificación -->
+        <Grid Grid.Row="3" ColumnDefinitions="Auto,12,*" VerticalAlignment="Center">
           <ToggleSwitch Grid.Column="0"
                         Classes="compact"
-                        IsChecked="{Binding AllowCopy}"
+                        IsChecked="{Binding LockModification}"
+                        IsEnabled="{Binding HasLoadedDocument}"
                         OffContent="NO"
                         OnContent="SI" />
           <TextBlock Grid.Column="2"
                      Classes="field-label"
-                     Text="Permitir copia del contenido del Documento"
-                     TextWrapping="Wrap" />
+                     Text="Bloquear modificación del Documento"
+                     IsEnabled="{Binding HasLoadedDocument}" />
+        </Grid>
+
+        <!-- Panel de opciones de modificación -->
+        <Border Grid.Row="4"
+                Classes="options-group"
+                Padding="12,12"
+                IsEnabled="{Binding LockModification}">
+          <Grid RowDefinitions="Auto,Auto" RowSpacing="10" VerticalAlignment="Center">
+            <!-- Permitir impresión + Calidad -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,10,Auto,10,*" VerticalAlignment="Center">
+              <ToggleSwitch Grid.Column="0"
+                            Classes="compact"
+                            IsChecked="{Binding AllowPrint}"
+                            OffContent="NO"
+                            OnContent="SI" />
+              <TextBlock Grid.Column="2"
+                         Classes="field-label"
+                         Text="Permitir Impresión" />
+              <ComboBox Grid.Column="4"
+                        HorizontalAlignment="Stretch"
+                        MinWidth="175"
+                        ItemsSource="{Binding PrintQualityOptions}"
+                        SelectedItem="{Binding SelectedPrintQuality}"
+                        IsEnabled="{Binding AllowPrint}"
+                        PlaceholderText="Calidad de Impresión"
+                        FontSize="12.5" />
+            </Grid>
+
+            <!-- Permitir copia -->
+            <Grid Grid.Row="1" ColumnDefinitions="Auto,10,*" VerticalAlignment="Center">
+              <ToggleSwitch Grid.Column="0"
+                            Classes="compact"
+                            IsChecked="{Binding AllowCopy}"
+                            OffContent="NO"
+                            OnContent="SI" />
+              <TextBlock Grid.Column="2"
+                         Classes="field-label"
+                         Text="Permitir copia del contenido del Documento"
+                         TextWrapping="Wrap" />
+            </Grid>
+          </Grid>
+        </Border>
+
+        <!-- Botón principal -->
+        <Button Grid.Row="5"
+                Classes="btn-protect"
+                Height="38"
+                HorizontalAlignment="Stretch"
+                Content="Proteger Documento"
+                Command="{Binding ProtectDocumentCommand}" />
+
+        <!-- Botones secundarios -->
+        <Grid Grid.Row="6" ColumnDefinitions="*,12,*">
+          <Button Grid.Column="0"
+                  Classes="btn-cancel"
+                  Height="34"
+                  HorizontalAlignment="Stretch"
+                  Content="Cancelar"
+                  Command="{Binding ClearDocumentCommand}" />
+          <Button Grid.Column="2"
+                  Classes="btn-exit"
+                  Height="34"
+                  HorizontalAlignment="Stretch"
+                  Content="Salir"
+                  Command="{Binding ExitCommand}" />
         </Grid>
       </Grid>
-    </Border>
-
-    <!-- Botón principal -->
-    <Button Grid.Row="5"
-            Classes="btn-protect"
-            Height="38"
-            HorizontalAlignment="Stretch"
-            Content="Proteger Documento"
-            Command="{Binding ProtectDocumentCommand}" />
-
-    <!-- Botones secundarios -->
-    <Grid Grid.Row="6" ColumnDefinitions="*,12,*">
-      <Button Grid.Column="0"
-              Classes="btn-cancel"
-              Height="34"
-              HorizontalAlignment="Stretch"
-              Content="Cancelar"
-              Command="{Binding ClearDocumentCommand}" />
-      <Button Grid.Column="2"
-              Classes="btn-exit"
-              Height="34"
-              HorizontalAlignment="Stretch"
-              Content="Salir"
-              Command="{Binding ExitCommand}" />
     </Grid>
-  </Grid>
+  </Border>
 </Window>

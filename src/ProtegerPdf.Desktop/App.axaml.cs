@@ -27,6 +27,7 @@ public partial class App : Application
             _serviceProvider = services.BuildServiceProvider();
 
             var mainWindow = _serviceProvider.GetRequiredService<MainWindow>();
+            _serviceProvider.GetRequiredService<IThemeService>().ApplySavedTheme();
             mainWindow.DataContext = _serviceProvider.GetRequiredService<MainWindowViewModel>();
             desktop.MainWindow = mainWindow;
             desktop.Exit += (_, _) => _serviceProvider?.Dispose();
@@ -41,6 +42,7 @@ public partial class App : Application
     {
         services.AddSingleton<IPdfProtectionService, PdfSharpProtectionService>();
         services.AddSingleton<IFileLauncherService, FileLauncherService>();
+        services.AddSingleton<IThemeService, ThemeService>();
         services.AddSingleton<MainWindow>();
         services.AddSingleton<IFileDialogService>(sp =>
             new FileDialogService(() => sp.GetRequiredService<MainWindow>()));
@@ -52,6 +54,7 @@ public partial class App : Application
                 sp.GetRequiredService<IFileDialogService>(),
                 sp.GetRequiredService<IDialogService>(),
                 sp.GetRequiredService<IFileLauncherService>(),
+                sp.GetRequiredService<IThemeService>(),
                 () => desktop.Shutdown()));
     }
 }

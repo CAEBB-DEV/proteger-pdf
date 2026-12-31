@@ -1,0 +1,108 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <!-- Ventana y barra de título -->
+      <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F6F7F8" />
+      <SolidColorBrush x:Key="AppBorderBrush" Color="#D4D8DF" />
+      <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="#E9EDF2" />
+      <SolidColorBrush x:Key="TitleBarBorderBrush" Color="#D4D8DF" />
+      <SolidColorBrush x:Key="TitleBarForegroundBrush" Color="#1F242D" />
+      <SolidColorBrush x:Key="TitleBarButtonHoverBrush" Color="#DCE2EA" />
+      <SolidColorBrush x:Key="TitleBarCloseHoverBrush" Color="#E04355" />
+
+      <!-- Zona de carga -->
+      <SolidColorBrush x:Key="DropZoneBackgroundBrush" Color="#FAFAD2" />
+      <SolidColorBrush x:Key="DropZoneBorderBrush" Color="#C8B96A" />
+      <SolidColorBrush x:Key="DropZoneHoverBackgroundBrush" Color="#F5F2B8" />
+      <SolidColorBrush x:Key="DropZoneHoverBorderBrush" Color="#9E8F3E" />
+      <SolidColorBrush x:Key="DropZoneDragOverBackgroundBrush" Color="#FFF6A6" />
+      <SolidColorBrush x:Key="DropZoneDragOverBorderBrush" Color="#1E7B9C" />
+      <SolidColorBrush x:Key="DropZoneLoadedBackgroundBrush" Color="#EFF8E8" />
+      <SolidColorBrush x:Key="DropZoneLoadedBorderBrush" Color="#6CA35B" />
+      <SolidColorBrush x:Key="DropZoneForegroundBrush" Color="#2B2B2B" />
+
+      <!-- Panel de opciones -->
+      <SolidColorBrush x:Key="OptionsGroupBackgroundBrush" Color="#EBEBEB" />
+      <SolidColorBrush x:Key="OptionsGroupBorderBrush" Color="#D2D2D2" />
+
+      <!-- Etiquetas -->
+      <SolidColorBrush x:Key="FieldLabelForegroundBrush" Color="#222222" />
+      <SolidColorBrush x:Key="FieldLabelDisabledForegroundBrush" Color="#888888" />
+
+      <!-- Botón Proteger -->
+      <SolidColorBrush x:Key="ProtectBgBrush" Color="#8FBC8F" />
+      <SolidColorBrush x:Key="ProtectHoverBgBrush" Color="#7BAE7B" />
+      <SolidColorBrush x:Key="ProtectPressedBgBrush" Color="#6A9C6A" />
+      <SolidColorBrush x:Key="ProtectFgBrush" Color="#142814" />
+      <SolidColorBrush x:Key="ProtectDisabledBgBrush" Color="#DCE5DC" />
+      <SolidColorBrush x:Key="ProtectDisabledFgBrush" Color="#7A867A" />
+
+      <!-- Botón Cancelar -->
+      <SolidColorBrush x:Key="CancelBgBrush" Color="#5F9EA0" />
+      <SolidColorBrush x:Key="CancelHoverBgBrush" Color="#4E8B8D" />
+      <SolidColorBrush x:Key="CancelPressedBgBrush" Color="#427779" />
+      <SolidColorBrush x:Key="CancelFgBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CancelDisabledBgBrush" Color="#C8DADA" />
+      <SolidColorBrush x:Key="CancelDisabledFgBrush" Color="#728687" />
+
+      <!-- Botón Salir -->
+      <SolidColorBrush x:Key="ExitBgBrush" Color="#DB7093" />
+      <SolidColorBrush x:Key="ExitHoverBgBrush" Color="#C95A7E" />
+      <SolidColorBrush x:Key="ExitPressedBgBrush" Color="#B44B6E" />
+      <SolidColorBrush x:Key="ExitFgBrush" Color="#FFFFFF" />
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <!-- Ventana y barra de título -->
+      <SolidColorBrush x:Key="AppBackgroundBrush" Color="#1B1F27" />
+      <SolidColorBrush x:Key="AppBorderBrush" Color="#2E3440" />
+      <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="#141820" />
+      <SolidColorBrush x:Key="TitleBarBorderBrush" Color="#282E3A" />
+      <SolidColorBrush x:Key="TitleBarForegroundBrush" Color="#EEF2F8" />
+      <SolidColorBrush x:Key="TitleBarButtonHoverBrush" Color="#283040" />
+      <SolidColorBrush x:Key="TitleBarCloseHoverBrush" Color="#E04355" />
+
+      <!-- Zona de carga -->
+      <SolidColorBrush x:Key="DropZoneBackgroundBrush" Color="#2B2A1E" />
+      <SolidColorBrush x:Key="DropZoneBorderBrush" Color="#8B7E3A" />
+      <SolidColorBrush x:Key="DropZoneHoverBackgroundBrush" Color="#353322" />
+      <SolidColorBrush x:Key="DropZoneHoverBorderBrush" Color="#B5A44E" />
+      <SolidColorBrush x:Key="DropZoneDragOverBackgroundBrush" Color="#3D3A24" />
+      <SolidColorBrush x:Key="DropZoneDragOverBorderBrush" Color="#4FB3D9" />
+      <SolidColorBrush x:Key="DropZoneLoadedBackgroundBrush" Color="#1F2E22" />
+      <SolidColorBrush x:Key="DropZoneLoadedBorderBrush" Color="#5FA052" />
+      <SolidColorBrush x:Key="DropZoneForegroundBrush" Color="#F0F2F5" />
+
+      <!-- Panel de opciones -->
+      <SolidColorBrush x:Key="OptionsGroupBackgroundBrush" Color="#242934" />
+      <SolidColorBrush x:Key="OptionsGroupBorderBrush" Color="#353C4B" />
+
+      <!-- Etiquetas -->
+      <SolidColorBrush x:Key="FieldLabelForegroundBrush" Color="#E8ECF2" />
+      <SolidColorBrush x:Key="FieldLabelDisabledForegroundBrush" Color="#6E7787" />
+
+      <!-- Botón Proteger -->
+      <SolidColorBrush x:Key="ProtectBgBrush" Color="#3B7A57" />
+      <SolidColorBrush x:Key="ProtectHoverBgBrush" Color="#468F66" />
+      <SolidColorBrush x:Key="ProtectPressedBgBrush" Color="#316749" />
+      <SolidColorBrush x:Key="ProtectFgBrush" Color="#F2FAF5" />
+      <SolidColorBrush x:Key="ProtectDisabledBgBrush" Color="#26322C" />
+      <SolidColorBrush x:Key="ProtectDisabledFgBrush" Color="#6D7E74" />
+
+      <!-- Botón Cancelar -->
+      <SolidColorBrush x:Key="CancelBgBrush" Color="#3B7278" />
+      <SolidColorBrush x:Key="CancelHoverBgBrush" Color="#48868D" />
+      <SolidColorBrush x:Key="CancelPressedBgBrush" Color="#306065" />
+      <SolidColorBrush x:Key="CancelFgBrush" Color="#F2F8F9" />
+      <SolidColorBrush x:Key="CancelDisabledBgBrush" Color="#253236" />
+      <SolidColorBrush x:Key="CancelDisabledFgBrush" Color="#6A7F84" />
+
+      <!-- Botón Salir -->
+      <SolidColorBrush x:Key="ExitBgBrush" Color="#B5496C" />
+      <SolidColorBrush x:Key="ExitHoverBgBrush" Color="#C9567B" />
+      <SolidColorBrush x:Key="ExitPressedBgBrush" Color="#9D3C5C" />
+      <SolidColorBrush x:Key="ExitFgBrush" Color="#FFFFFF" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

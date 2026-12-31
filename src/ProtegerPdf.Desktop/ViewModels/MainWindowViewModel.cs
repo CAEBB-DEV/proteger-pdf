@@ -17,6 +17,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private readonly IFileDialogService _fileDialogService;
     private readonly IDialogService _dialogService;
     private readonly IFileLauncherService _fileLauncherService;
+    private readonly IThemeService _themeService;
     private readonly Action _exitAction;
 
     public MainWindowViewModel(
@@ -24,13 +25,16 @@ public partial class MainWindowViewModel : ViewModelBase
         IFileDialogService fileDialogService,
         IDialogService dialogService,
         IFileLauncherService fileLauncherService,
+        IThemeService themeService,
         Action exitAction)
     {
         _pdfProtectionService = pdfProtectionService;
         _fileDialogService = fileDialogService;
         _dialogService = dialogService;
         _fileLauncherService = fileLauncherService;
+        _themeService = themeService;
         _exitAction = exitAction;
+        _isDarkTheme = _themeService.IsDarkTheme;
 
         PrintQualityOptions =
         [
@@ -78,6 +82,13 @@ public partial class MainWindowViewModel : ViewModelBase
     [NotifyCanExecuteChangedFor(nameof(ProtectDocumentCommand))]
     [NotifyCanExecuteChangedFor(nameof(ClearDocumentCommand))]
     private bool _isBusy;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ThemeToggleTooltip))]
+    private bool _isDarkTheme;
+
+    public string ThemeToggleTooltip =>
+        IsDarkTheme ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
 
     public bool HasLoadedDocument => !string.IsNullOrWhiteSpace(LoadedFilePath);
 
@@ -231,6 +242,13 @@ public partial class MainWindowViewModel : ViewModelBase
         AllowPrint = false;
         AllowCopy = false;
         SelectedPrintQuality = null;
+    }
+
+    [RelayCommand]
+    private void ToggleTheme()
+    {
+        _themeService.ToggleTheme();
+        IsDarkTheme = _themeService.IsDarkTheme;
     }
 
     [RelayCommand]
